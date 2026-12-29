@@ -1,8 +1,8 @@
 class Infern < Formula
   desc "Ask your own documents across your devices with local AI models"
   homepage "https://github.com/jhaji2911/inferN"
-  url "https://github.com/jhaji2911/inferN/archive/refs/tags/v0.1.0-beta.tar.gz"
-  sha256 "ee6f1eb6721f9a037e20280c253879f148a7417f49378aa9c5ebaa615385f296"
+  url "https://github.com/jhaji2911/inferN/archive/refs/tags/v0.1.1-beta.tar.gz"
+  sha256 "6ed38beb41bbf369c62418afe8d214738d3a55f97c94cd980726f20e428d90a0"
   license "Apache-2.0"
 
   bottle do
