@@ -1,20 +1,21 @@
-# Jhaji2911 Tap
+# EEntropy Systems Homebrew tap
 
-## How do I install packages?
+## inferN
 
-`brew install jhaji2911/tap/<package>`
+Ask your own documents across your devices with local AI models. Needs a Mac with Apple silicon.
 
-You can also run `brew tap jhaji2911/tap` and then install by name.
-If a formula and a cask share a name, use `brew install --cask` to select the cask.
-
-Or, in a `brew bundle` `Brewfile`:
-
-```ruby
-tap "jhaji2911/tap"
-brew "<formula>"
-cask "<cask>"
+```sh
+brew install jhaji2911/tap/infern
+open "$(brew --prefix infern)/inferN.app"
 ```
 
-## Documentation
+To list it with your other apps:
 
-`brew help`, `man brew` or check [Homebrew's documentation](https://docs.brew.sh).
+```sh
+mkdir -p ~/Applications
+ln -sfn "$(brew --prefix infern)/inferN.app" ~/Applications/inferN.app
+```
+
+Answers come from [Ollama](https://ollama.com). Install it, then run `ollama pull qwen3:4b-instruct`.
+
+Source: [jhaji2911/inferN](https://github.com/jhaji2911/inferN)
