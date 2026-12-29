@@ -1,0 +1,49 @@
+class Infern < Formula
+  desc "Ask your own documents across your devices with local AI models"
+  homepage "https://github.com/jhaji2911/inferN"
+  url "https://github.com/jhaji2911/inferN/archive/refs/tags/v0.1.0-beta.tar.gz"
+  sha256 "ee6f1eb6721f9a037e20280c253879f148a7417f49378aa9c5ebaa615385f296"
+  license "Apache-2.0"
+
+  depends_on "node" => :build
+  depends_on "rust" => :build
+  depends_on arch: :arm64
+  depends_on :macos
+
+  def fetch
+    cd "app" do
+      system "npm", "ci", *std_npm_args(prefix: false)
+      cd "src-tauri" do
+        system "cargo", "fetch", *std_cargo_fetch_args
+      end
+    end
+  end
+
+  def install
+    cd "app" do
+      system "npm", "run", "tauri", "--", "build", "--bundles", "app", "--", "--locked", "--offline"
+      prefix.install "src-tauri/target/release/bundle/macos/inferN.app"
+    end
+    bin.write_exec_script prefix/"inferN.app/Contents/MacOS/aetherion-app"
+    mv bin/"aetherion-app", bin/"infern"
+  end
+
+  def caveats
+    <<~EOS
+      Start inferN with:
+        open #{opt_prefix}/inferN.app
+
+      To list it with your other apps:
+        ln -sfn #{opt_prefix}/inferN.app ~/Applications/inferN.app
+
+      Answers come from Ollama (https://ollama.com). Install it, then get a model:
+        ollama pull qwen3:4b-instruct
+    EOS
+  end
+
+  test do
+    app = prefix/"inferN.app"
+    assert_match "com.eentropy.aetherion", (app/"Contents/Info.plist").read
+    system "/usr/bin/codesign", "--verify", "--deep", "--strict", app
+  end
+end
