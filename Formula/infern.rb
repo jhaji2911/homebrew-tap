@@ -5,6 +5,11 @@ class Infern < Formula
   sha256 "ee6f1eb6721f9a037e20280c253879f148a7417f49378aa9c5ebaa615385f296"
   license "Apache-2.0"
 
+  bottle do
+    root_url "https://github.com/jhaji2911/homebrew-tap/releases/download/infern-0.1.0-beta"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe: "6f86cf0a5e165841d5f3f6928a043a719dfa9114d4df3fd68fea410a0fbe3940"
+  end
+
   depends_on "node" => :build
   depends_on "rust" => :build
   depends_on arch: :arm64
