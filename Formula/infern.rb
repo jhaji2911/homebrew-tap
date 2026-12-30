@@ -6,8 +6,8 @@ class Infern < Formula
   license "Apache-2.0"
 
   bottle do
-    root_url "https://github.com/jhaji2911/homebrew-tap/releases/download/infern-0.1.0-beta"
-    sha256 cellar: :any_skip_relocation, arm64_tahoe: "6f86cf0a5e165841d5f3f6928a043a719dfa9114d4df3fd68fea410a0fbe3940"
+    root_url "https://github.com/jhaji2911/homebrew-tap/releases/download/infern-0.1.1-beta"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe: "f5ba81296c79ae6b1cc5afa86b3b95b7a460ad08bc3af463988893a0b05d5529"
   end
 
   depends_on "node" => :build
